@@ -140,4 +140,11 @@ export const sponsorLogos: SponsorLogoItem[] = [
     alt: "Ananda Vikatan - Media Partner",
     tier: "Media Partner",
   },
+  {
+    id: "chale-holidays",
+    name: "Chale Holidays",
+    src: "/sponsers/chale holidays.png",
+    alt: "Chale Holidays - Designated Travel & Stay Partner",
+    tier: "Designated Travel & Stay Partner",
+  },
 ];
