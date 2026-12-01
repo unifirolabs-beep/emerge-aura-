@@ -13,7 +13,7 @@ function LogoCard({
   logo,
   index,
 }: {
-  logo: { src: string; alt: string; name: string };
+  logo: { src: string; alt: string; name: string; tier?: string };
   index: number;
 }) {
   return (
@@ -26,13 +26,13 @@ function LogoCard({
         delay: index * 0.05,
         ease: EASE_CUBIC,
       }}
-      className="group relative bg-white rounded-[18px] border border-[#E7DEC8] shadow-[0_4px_20px_rgba(7,59,42,0.03)] hover:shadow-[0_12px_36px_rgba(7,59,42,0.08)] hover:border-[#C89B3C]/60 hover:-translate-y-1 transition-all duration-300 p-5 sm:p-6 flex flex-col items-center justify-center gap-3 aspect-[4/3]"
+      className="group relative bg-white rounded-[18px] border border-[#E7DEC8] shadow-[0_4px_20px_rgba(7,59,42,0.03)] hover:shadow-[0_12px_36px_rgba(7,59,42,0.08)] hover:border-[#C89B3C]/60 hover:-translate-y-1 transition-all duration-300 p-5 sm:p-6 flex flex-col items-center justify-center gap-2 aspect-[4/3]"
     >
       {/* Inner highlight */}
       <div className="absolute inset-0 rounded-[18px] bg-gradient-to-b from-white/60 via-transparent to-transparent pointer-events-none" />
 
       {/* Logo Image */}
-      <div className="relative w-full flex-1 flex items-center justify-center">
+      <div className="relative w-full min-h-0 flex-1 flex items-center justify-center">
         <Image
           src={logo.src}
           alt={logo.alt}
@@ -43,10 +43,17 @@ function LogoCard({
         />
       </div>
 
-      {/* Logo Name */}
-      <p className="relative z-10 text-[11px] sm:text-[12px] font-sans font-semibold text-[#17352B]/60 tracking-wide text-center leading-tight line-clamp-2 group-hover:text-[#C89B3C] transition-colors duration-300">
-        {logo.name}
-      </p>
+      {/* Logo Name & Role */}
+      <div className="relative z-10 text-center space-y-0.5">
+        <p className="text-[11px] sm:text-[12.5px] font-sans font-semibold text-[#17352B]/80 tracking-wide leading-tight line-clamp-1 group-hover:text-[#073B2A] transition-colors duration-300">
+          {logo.name}
+        </p>
+        {logo.tier && (
+          <p className="text-[9.5px] sm:text-[10.5px] font-sans font-medium text-[#C89B3C] tracking-wider uppercase leading-tight line-clamp-1">
+            {logo.tier}
+          </p>
+        )}
+      </div>
     </motion.div>
   );
 }

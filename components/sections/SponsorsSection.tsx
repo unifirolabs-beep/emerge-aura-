@@ -13,6 +13,41 @@ import { sponsorLogos, SponsorLogoItem } from "@/data/sponsors";
 
 const EASE_CUBIC: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+const EXCLUSIVE_PARTNERS = [
+  {
+    id: "pmc-tech",
+    badge: "RHYTHMIC ENERGY CONCERT SPONSOR",
+    src: "/RHYTHMIC ENERGY CONCERT SPONSOR.png",
+    alt: "PMC Tech - Rhythmic Energy Concert Sponsor",
+    name: "PMC Tech",
+    tagline: "Inspire to Innovate",
+  },
+  {
+    id: "ananda-vikatan",
+    badge: "MEDIA PARTNER",
+    src: "/MEDIA PARTNER.png",
+    alt: "Ananda Vikatan - Media Partner",
+    name: "Ananda Vikatan",
+    tagline: "No. 1 Tamil Weekly",
+  },
+  {
+    id: "anchay-tv",
+    badge: "INTERNATIONAL MEDIA PARTNER",
+    src: "/sponsers/anchay Tv international media partner.png",
+    alt: "Anchay TV - International Media Partner",
+    name: "Anchay TV",
+    tagline: "International Media Partner",
+  },
+  {
+    id: "ibc-tamil",
+    badge: "INTERNATIONAL MEDIA PARTNER",
+    src: "/sponsers/IBC international media partner.png",
+    alt: "IBC Tamil - International Media Partner",
+    name: "IBC Tamil",
+    tagline: "International Media Partner",
+  },
+];
+
 function SponsorCard({ logo }: { logo: SponsorLogoItem }) {
   return (
     <div className="group relative w-[240px] sm:w-[280px] h-[160px] sm:h-[180px] bg-white/95 rounded-[20px] border border-[#063522]/10 shadow-[0_8px_30px_rgba(6,53,34,0.06)] hover:shadow-[0_16px_40px_rgba(6,53,34,0.14)] hover:border-[#063522]/30 hover:-translate-y-1 transition-all duration-300 p-5 flex flex-col items-center justify-between shrink-0 select-none backdrop-blur-sm">
@@ -187,73 +222,47 @@ export default function SponsorsSection() {
             EXCLUSIVE PARTNERS
           </span>
           <h3 className="font-editorial text-[34px] sm:text-[44px] font-medium leading-[1.05] text-[#063522] tracking-tight">
-            Concert Sponsor & Media Partner
+            Concert Sponsor &amp; Media Partners
           </h3>
-          <p className="font-sans text-[14px] sm:text-[16px] text-[#063522]/75 max-w-[520px] mt-2">
-            Celebrating our dedicated partners powering our cultural concert and state-wide media coverage.
+          <p className="font-sans text-[14px] sm:text-[16px] text-[#063522]/75 max-w-[560px] mt-2">
+            Celebrating our dedicated partners powering our cultural concert and state-wide &amp; international media coverage.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-4xl mx-auto">
-          {/* Card 1: Rhythmic Energy Concert Sponsor */}
-          <div className="group relative bg-white/95 rounded-[22px] border border-[#063522]/12 shadow-[0_8px_30px_rgba(6,53,34,0.06)] hover:shadow-[0_18px_45px_rgba(6,53,34,0.13)] hover:border-[#063522]/30 hover:-translate-y-1 transition-all duration-300 p-6 sm:p-8 flex flex-col items-center justify-between text-center backdrop-blur-sm">
-            {/* Category Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#063522]/5 border border-[#063522]/10 text-[#063522] text-[11px] sm:text-[12px] font-sans font-bold tracking-[0.16em] uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4A33B]" />
-              RHYTHMIC ENERGY CONCERT SPONSOR
-            </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7 max-w-6xl mx-auto">
+          {EXCLUSIVE_PARTNERS.map((partner) => (
+            <div
+              key={partner.id}
+              className="group relative bg-white/95 rounded-[22px] border border-[#063522]/12 shadow-[0_8px_30px_rgba(6,53,34,0.06)] hover:shadow-[0_18px_45px_rgba(6,53,34,0.13)] hover:border-[#063522]/30 hover:-translate-y-1 transition-all duration-300 p-6 flex flex-col items-center justify-between text-center backdrop-blur-sm"
+            >
+              {/* Category Pill */}
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#063522]/5 border border-[#063522]/10 text-[#063522] text-[10px] sm:text-[11px] font-sans font-bold tracking-[0.14em] uppercase">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#D4A33B] shrink-0" />
+                <span>{partner.badge}</span>
+              </div>
 
-            {/* Logo Image */}
-            <div className="relative w-full h-[150px] sm:h-[170px] flex items-center justify-center my-4 sm:my-6">
-              <Image
-                src="/RHYTHMIC ENERGY CONCERT SPONSOR.png"
-                alt="PMC Tech - Rhythmic Energy Concert Sponsor"
-                fill
-                sizes="(max-width: 768px) 85vw, 420px"
-                className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
-              />
-            </div>
+              {/* Logo Image */}
+              <div className="relative w-full h-[130px] sm:h-[150px] flex items-center justify-center my-5">
+                <Image
+                  src={partner.src}
+                  alt={partner.alt}
+                  fill
+                  sizes="(max-width: 640px) 85vw, (max-width: 1024px) 42vw, 260px"
+                  className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
 
-            {/* Title & Tagline */}
-            <div className="w-full pt-4 border-t border-[#063522]/10">
-              <h4 className="font-editorial text-[22px] sm:text-[24px] font-semibold text-[#063522]">
-                PMC Tech
-              </h4>
-              <p className="font-sans text-[13px] sm:text-[14px] text-[#063522]/70 font-medium mt-0.5">
-                Inspire to Innovate
-              </p>
+              {/* Title & Tagline */}
+              <div className="w-full pt-4 border-t border-[#063522]/10">
+                <h4 className="font-editorial text-[21px] sm:text-[23px] font-semibold text-[#063522]">
+                  {partner.name}
+                </h4>
+                <p className="font-sans text-[13px] text-[#063522]/70 font-medium mt-0.5">
+                  {partner.tagline}
+                </p>
+              </div>
             </div>
-          </div>
-
-          {/* Card 2: Media Partner */}
-          <div className="group relative bg-white/95 rounded-[22px] border border-[#063522]/12 shadow-[0_8px_30px_rgba(6,53,34,0.06)] hover:shadow-[0_18px_45px_rgba(6,53,34,0.13)] hover:border-[#063522]/30 hover:-translate-y-1 transition-all duration-300 p-6 sm:p-8 flex flex-col items-center justify-between text-center backdrop-blur-sm">
-            {/* Category Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#063522]/5 border border-[#063522]/10 text-[#063522] text-[11px] sm:text-[12px] font-sans font-bold tracking-[0.16em] uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4A33B]" />
-              MEDIA PARTNER
-            </div>
-
-            {/* Logo Image */}
-            <div className="relative w-full h-[150px] sm:h-[170px] flex items-center justify-center my-4 sm:my-6">
-              <Image
-                src="/MEDIA PARTNER.png"
-                alt="Ananda Vikatan - Media Partner"
-                fill
-                sizes="(max-width: 768px) 85vw, 420px"
-                className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
-              />
-            </div>
-
-            {/* Title & Tagline */}
-            <div className="w-full pt-4 border-t border-[#063522]/10">
-              <h4 className="font-editorial text-[22px] sm:text-[24px] font-semibold text-[#063522]">
-                Ananda Vikatan
-              </h4>
-              <p className="font-sans text-[13px] sm:text-[14px] text-[#063522]/70 font-medium mt-0.5">
-                No. 1 Tamil Weekly
-              </p>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

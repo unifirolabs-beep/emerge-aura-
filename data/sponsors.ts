@@ -134,11 +134,32 @@ export const sponsorLogos: SponsorLogoItem[] = [
     tier: "Ecosystem Partner",
   },
   {
+    id: "acic-push",
+    name: "ACIC PUSH",
+    src: "/sponsers/acic push.png",
+    alt: "ACIC PUSH - Atal Community Innovation Centre, Pondicherry University Step-Up Hub",
+    tier: "Ecosystem Partner",
+  },
+  {
     id: "ananda-vikatan",
     name: "Ananda Vikatan",
     src: "/MEDIA PARTNER.png",
     alt: "Ananda Vikatan - Media Partner",
     tier: "Media Partner",
+  },
+  {
+    id: "anchay-tv",
+    name: "Anchay TV",
+    src: "/sponsers/anchay Tv international media partner.png",
+    alt: "Anchay TV - International Media Partner",
+    tier: "International Media Partner",
+  },
+  {
+    id: "ibc-tamil",
+    name: "IBC Tamil",
+    src: "/sponsers/IBC international media partner.png",
+    alt: "IBC Tamil - International Media Partner",
+    tier: "International Media Partner",
   },
   {
     id: "chale-holidays",
