@@ -10,7 +10,7 @@ import {
   animate,
   useTransform,
 } from "motion/react";
-import { Users, Lightbulb, Globe, ChevronLeft, ChevronRight, Sparkles, ArrowRight } from "lucide-react";
+import { Users, Lightbulb, Globe, ChevronLeft, ChevronRight, Sparkles, ArrowRight, Download } from "lucide-react";
 import { speakers, Speaker } from "@/data/speaker";
 
 export default function SpeakersSection() {
@@ -131,6 +131,16 @@ export default function SpeakersSection() {
             transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-wrap items-center gap-3 sm:gap-4"
           >
+            {/* Download All Speakers PDF Button */}
+            <a
+              href="/EMERGE-AURO-2026-Speakers.pdf"
+              download="EMERGE-AURO-2026-Speakers.pdf"
+              className="group inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-full bg-white text-[#073B2A] hover:bg-[#FAF8F2] border border-[#C9A15B]/60 hover:border-[#073B2A] font-sans text-xs sm:text-[13px] font-semibold tracking-wider uppercase transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-0.5 active:scale-95"
+            >
+              <Download className="w-4 h-4 text-[#C9A15B] transition-transform duration-300 group-hover:translate-y-0.5" />
+              <span>Speakers PDF</span>
+            </a>
+
             {/* View All Speakers Button */}
             <Link
               href="/speakers"
