@@ -42,7 +42,7 @@ export const speakers: Speaker[] = [
   },
   {
     id: "r-sudarsan",
-    img: "/images/speakers/Sri R Sudarsan.png",
+    img: "/images/speakers/Sri-R-Sudarsan.png",
     name: "Sri R Sudarsan",
     designation: "Joint Director & Head, FICCI Tamil Nadu State Council",
     category: "Confirmed & Prospective",
