@@ -11,7 +11,8 @@ import {
   useTransform,
 } from "motion/react";
 import { Users, Lightbulb, Globe, ChevronLeft, ChevronRight, Sparkles, ArrowRight, Download } from "lucide-react";
-import { speakers, Speaker } from "@/data/speaker";
+import { Speaker } from "@/data/speaker";
+import { allConclaveSpeakers } from "@/data/dayWiseSpeakers";
 
 export default function SpeakersSection() {
   const x = useMotionValue(0);
@@ -19,16 +20,20 @@ export default function SpeakersSection() {
   const isAnimating = useRef(false);
   const [activeSpeaker, setActiveSpeaker] = useState<Speaker | null>(null);
 
-  // Math for seamless horizontal infinite loop
+  // Math for seamless horizontal infinite loop (ALL speakers across featured, panels, and round tables)
   const cardWidth = 290;
   const gap = 24;
   const itemWidth = cardWidth + gap;
-  const totalItems = speakers.length;
+  const totalItems = allConclaveSpeakers.length;
   const contentWidth = itemWidth * totalItems;
-  const speed = 42; // px per second (smoothly increased from 36px/s for a slightly faster continuous flow)
+  const speed = 44; // px per second
 
   // Repeat speakers 3 times for a completely seamless loop without edge clipping
-  const duplicatedSpeakers = [...speakers, ...speakers, ...speakers];
+  const duplicatedSpeakers = [
+    ...allConclaveSpeakers,
+    ...allConclaveSpeakers,
+    ...allConclaveSpeakers,
+  ];
 
   // Performant continuous loop
   useAnimationFrame((_, delta) => {
@@ -187,7 +192,11 @@ export default function SpeakersSection() {
           onTouchEnd={() => (isHovered.current = false)}
         >
           {duplicatedSpeakers.map((spk, idx) => {
-            const imgSrc = spk.img.startsWith("/") ? spk.img : `/${spk.img}`;
+            const imgSrc = spk.img
+              ? spk.img.startsWith("/")
+                ? spk.img
+                : `/${spk.img}`
+              : null;
 
             return (
               <div
@@ -200,17 +209,21 @@ export default function SpeakersSection() {
 
                 {/* Top Portrait Container */}
                 <div className="relative w-full h-[260px] bg-gradient-to-b from-[#FAF6ED] to-[#ECE2D0] p-4 flex items-center justify-center overflow-hidden border-b border-[#EBE3D3]">
-
-                  {/* Speaker Image */}
-                  <div className="relative w-full h-full">
-                    <Image
-                      src={imgSrc}
-                      alt={spk.name}
-                      fill
-                      sizes="(max-width: 640px) 280px, 310px"
-                      className="object-contain object-bottom drop-shadow-md group-hover:scale-106 transition-transform duration-500 ease-out"
-                    />
-                  </div>
+                  {imgSrc ? (
+                    <div className="relative w-full h-full">
+                      <Image
+                        src={imgSrc}
+                        alt={spk.name}
+                        fill
+                        sizes="(max-width: 640px) 280px, 310px"
+                        className="object-contain object-bottom drop-shadow-md group-hover:scale-106 transition-transform duration-500 ease-out"
+                      />
+                    </div>
+                  ) : (
+                    <div className="w-28 h-28 rounded-full bg-white border-2 border-[#C9A15B] flex items-center justify-center font-editorial text-3xl font-bold text-[#073B2A] shadow-sm">
+                      {spk.initials || spk.name.slice(0, 2).toUpperCase()}
+                    </div>
+                  )}
                 </div>
 
                 {/* Bottom Speaker Details */}
@@ -241,7 +254,7 @@ export default function SpeakersSection() {
           href="/speakers"
           className="group inline-flex items-center gap-1.5 text-[#8C6D34] hover:text-[#073B2A] font-semibold transition-colors duration-200"
         >
-          <span>Explore all {speakers.length} speakers in the directory</span>
+          <span>Explore all {allConclaveSpeakers.length} speakers in the directory</span>
           <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
         </Link>
       </div>

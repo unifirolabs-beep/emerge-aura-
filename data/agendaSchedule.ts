@@ -2,7 +2,7 @@ export interface AgendaDetailTrack {
   venue: string;
   trackTitle: string;
   timing?: string;
-  description: string; // 2 lines concise summary of what will happen
+  description: string; // Concise summary without person names
 }
 
 export interface AgendaSession {
@@ -11,7 +11,19 @@ export interface AgendaSession {
   title: string;
   subtitle: string;
   venue: string;
-  category: "Ceremony" | "Plenary" | "Parallel Tracks" | "Networking" | "Wellness" | "Exhibition" | "Culture" | "Awards" | "Showcase" | "Valedictory" | "Check-in";
+  category:
+    | "Ceremony"
+    | "Plenary"
+    | "Parallel Tracks"
+    | "Networking"
+    | "Wellness"
+    | "Exhibition"
+    | "Culture"
+    | "Awards"
+    | "Showcase"
+    | "Valedictory"
+    | "Check-in"
+    | "Launch";
   dotColor: string; // Brand spectrum color
   accentBg: string;
   iconName:
@@ -31,9 +43,9 @@ export interface AgendaSession {
     | "Sunrise"
     | "Coffee";
   details: {
-    heading: string; // Heading about what will happen
-    summary: string; // Concise 2 lines information
-    tracks?: AgendaDetailTrack[]; // Sub-sessions/parallel halls if any
+    heading: string;
+    summary: string;
+    tracks?: AgendaDetailTrack[];
   };
 }
 
@@ -65,108 +77,141 @@ export const agendaScheduleData: AgendaDay[] = [
     theme: "Immersion, Grassroots Innovation & Industry Synergy",
     allDayEvent: {
       time: "11:00 – 18:00",
-      title: "Startup Showcase & Desks",
+      title: "Startup Showcase",
       venue: "Startup Stalls",
-      description: "60 dedicated startup stalls and demonstration desks open all day for founder-investor interactions and technology demos.",
+      description:
+        "All-day startup exhibition stalls showcasing conscious ventures and innovations.",
     },
     sessions: [
       {
         id: "d1-s1",
         time: "06:30 – 07:30",
         title: "Yoga and Meditation",
-        subtitle: "Auroville Foundation morning mindfulness alignment",
+        subtitle: "Auroville Foundation",
         venue: "Across Campus",
         category: "Wellness",
         dotColor: "#E53935",
         accentBg: "#E53935",
         iconName: "Sunrise",
         details: {
-          heading: "Mindful Morning Alignment",
-          summary: "Rejuvenating dawn yoga and guided meditation amidst the tranquil natural surroundings of Auroville to ground delegates before conclave activities begin.",
+          heading: "Yoga and Meditation",
+          summary:
+            "Morning mindfulness and yoga session hosted across the Auroville campus.",
         },
       },
       {
         id: "d1-s2",
         time: "08:00 – 09:15",
-        title: "Registration & Welcome Desk",
-        subtitle: "Badges, delegate kits, and venue orientation",
+        title: "Registration",
+        subtitle: "Badges and delegate kits",
         venue: "Registration Desk",
         category: "Check-in",
         dotColor: "#EA580C",
         accentBg: "#EA580C",
         iconName: "UserCheck",
         details: {
-          heading: "Delegate Check-in & Materials Handout",
-          summary: "Welcome desk opens for attendees, founders, speakers, and investors to receive credentials, delegate kits, and session guide materials.",
+          heading: "Delegate Registration & Check-in",
+          summary:
+            "Collection of conclave badges, delegate kits, and venue orientation.",
         },
       },
       {
         id: "d1-s3",
         time: "09:30 – 10:45",
-        title: "Conclave Inauguration",
-        subtitle: "Ceremonial opening, lamp lighting & leadership addresses",
+        title: "Inauguration",
+        subtitle:
+          "Classical welcome dance · Lamp lighting · Auroville Charter song · Vande Mataram",
         venue: "Sri Aurobindo Auditorium",
         category: "Ceremony",
         dotColor: "#D97706",
         accentBg: "#D97706",
         iconName: "Sparkles",
         details: {
-          heading: "Official Inauguration Ceremony",
-          summary: "Ceremonial lamp lighting, Auroville Charter song, and Vande Mataram followed by addresses from convenors and government leadership setting the conclave vision.",
+          heading: "Conclave Inauguration Ceremony",
+          summary:
+            "Opening ceremony featuring cultural invocation, leadership addresses, and official conclave launch.",
         },
       },
       {
         id: "d1-s4",
         time: "10:45 – 11:15",
-        title: "Startup Showcase Walkthrough & Tea",
-        subtitle: "Chief Guest opens and walks the Startup Showcase",
-        venue: "Startup Stalls & Grounds",
+        title: "Startup Showcase Opening & Youth Bazaar Flag-off",
+        subtitle: "Showcase walkthrough, tea & Youth Bazaar launch",
+        venue: "Startup Stalls & Bharat Nivas Parking Lot",
         category: "Exhibition",
         dotColor: "#65A30D",
         accentBg: "#65A30D",
         iconName: "Store",
         details: {
-          heading: "Exhibition Inauguration & Morning Tea",
-          summary: "Official walkthrough of 60 startup demonstration stalls by the Chief Guest, accompanied by informal networking and morning tea on the grounds.",
+          heading: "Exhibition Opening & Youth Bazaar Flag-off",
+          summary:
+            "Opening walkthrough of the Startup Showcase stalls with tea, alongside the Youth Bazaar flag-off.",
+          tracks: [
+            {
+              venue: "Startup Stalls",
+              trackTitle: "Startup Showcase Opening",
+              timing: "10:45 – 11:15",
+              description: "Official opening and walkthrough of the Startup Showcase stalls with morning tea.",
+            },
+            {
+              venue: "Bharat Nivas Parking Lot",
+              trackTitle: "Youth Bazaar Flag-off",
+              timing: "10:45 – 11:15",
+              description: "Official flag-off for the Youth Bazaar showcase.",
+            },
+          ],
         },
       },
       {
         id: "d1-s5",
         time: "11:30 – 13:30",
         title: "Parallel Sessions: Impact Talks, B2B & Roundtables",
-        subtitle: "Four concurrent tracks across impact enterprise, B2B desks, and heritage wisdom",
+        subtitle:
+          "Impact & Inspire, Buyer–Seller Roundtables, Consulate Spotlight, Tourism Roundtable & IKS Workshop",
         venue: "Multiple Venues",
         category: "Parallel Tracks",
         dotColor: "#059669",
         accentBg: "#059669",
         iconName: "Users2",
         details: {
-          heading: "Four Concurrent Ecosystem Tracks",
-          summary: "Attendees choose between four focused parallel tracks spanning commercial buyer-seller matchmaking, grassroots impact, and heritage systems.",
+          heading: "Morning Parallel Sessions",
+          summary:
+            "Concurrent impact talks, B2B roundtables, international consulate spotlights, and workshops across venues.",
           tracks: [
             {
               venue: "SAWCHU Hall",
-              trackTitle: "Impact & Inspire: Grassroots to Global",
-              timing: "11:30 – 12:30",
-              description: "Inspiring impact talks on scaling micro-enterprises from backyards to building world-class assistive mobility innovations.",
+              trackTitle: "Impact Talks: Micro-Enterprises, Garbha Vidya & Cultural Entrepreneurship",
+              timing: "11:30 – 13:00",
+              description:
+                "Sessions covering grassroots micro-enterprises, Garbha Vidya: Time-tested Science for Modern Mothers, and Cultural Entrepreneurship.",
             },
             {
               venue: "Bhumika Hall",
-              trackTitle: "B2B Networking: Buyer-Seller Roundtables",
+              trackTitle: "B2B Networking: Buyer–Seller Roundtables",
               timing: "11:30 – 13:00",
-              description: "Structured corporate matchmaking where industry leaders host buyer desks and emerging MSMEs rotate to pitch solutions.",
+              description:
+                "Corporates and industry host buyer desks while startups and MSMEs rotate as sellers.",
+            },
+            {
+              venue: "Sri Aurobindo Auditorium",
+              trackTitle: "Consulate Spotlight: Vietnam & Japan",
+              timing: "11:30 – 13:00",
+              description:
+                "Dedicated international consulate spotlight sessions featuring delegates from Vietnam and Japan.",
             },
             {
               venue: "Progress Hall",
-              trackTitle: "Roundtable: Women in STREAM",
+              trackTitle: "Roundtable: Pondicherry – Preferred Destination for Sustainable & Mindful Tourism",
               timing: "11:30 – 13:30",
-              description: "Roundtable bringing together scientific researchers, startup founders, and academia to champion women leaders in technology.",
+              description:
+                "Stakeholder roundtable on advancing sustainable and mindful tourism in Puducherry.",
             },
             {
               venue: "Mezzanine Workshops",
               trackTitle: "Workshop: Indian Knowledge Systems",
               timing: "11:30 – 13:30",
-              description: "Interactive session exploring Bharatiya knowledge frameworks and applying timeless principles to modern venture building.",
+              description:
+                "Interactive workshop on Indian Knowledge Systems and practical frameworks.",
             },
           ],
         },
@@ -174,55 +219,62 @@ export const agendaScheduleData: AgendaDay[] = [
       {
         id: "d1-s6",
         time: "13:00 – 14:00",
-        title: "Networking Lunch",
-        subtitle: "Curated community dining across the gardens",
-        venue: "Conclave Grounds",
+        title: "Lunch",
+        subtitle: "Networking lunch across the grounds",
+        venue: "Grounds",
         category: "Networking",
         dotColor: "#0D9488",
         accentBg: "#0D9488",
         iconName: "Utensils",
         details: {
-          heading: "Midday Networking & Refreshments",
-          summary: "Communal lunch served in the campus garden grounds, providing space for unstructured conversations between delegates and investors.",
+          heading: "Conclave Networking Lunch",
+          summary:
+            "Midday lunch and informal networking across the conclave grounds.",
         },
       },
       {
         id: "d1-s7",
         time: "14:00 – 17:30",
-        title: "Parallel Sessions: Panels, PitchFest & Immersion",
-        subtitle: "Founder pitches, sustainable energy panels, brand clinic & campus walks",
+        title: "Parallel Sessions: Panels, PitchFest & Experiences",
+        subtitle:
+          "Puducherry Innovation, Food Capitalism, Conscious Capital, PitchFest, Hydrogen & Immersion Tours",
         venue: "Multiple Venues",
         category: "Parallel Tracks",
         dotColor: "#0284C7",
         accentBg: "#0284C7",
         iconName: "Presentation",
         details: {
-          heading: "Afternoon Deep-Dive Tracks & Campus Experiences",
-          summary: "Diverse afternoon sessions featuring investor pitch rounds, sustainability panels, founder positioning workshops, and campus immersion walks.",
+          heading: "Afternoon Parallel Sessions",
+          summary:
+            "Panels, startup pitches, hydrogen roundtable, book launches, brand clinic, and enterprise immersion tours.",
           tracks: [
             {
-              venue: "Bhumika Hall",
-              trackTitle: "PitchFest: Startup Pitches (Round 1)",
-              timing: "14:00 – 15:30",
-              description: "Curated startups present their market-ready solutions live before venture funds and angel networks for seed investment.",
+              venue: "SAWCHU Hall",
+              trackTitle: "Panels, Impact Talk & Book Launches",
+              timing: "14:00 – 17:30",
+              description:
+                "Puducherry's Innovation Landscape, Thoughtful Food Capitalism, Wealth as a Universal Force, and Book Launches.",
             },
             {
-              venue: "SAWCHU Hall",
-              trackTitle: "Panels: Bharatiya Wisdom & Cultural Capital",
-              timing: "14:00 – 17:30",
-              description: "Panels exploring cultural enterprise funding, indigenous wisdom for founders, followed by India Book Club releases.",
+              venue: "Bhumika Hall",
+              trackTitle: "PitchFest: Startup Pitches, Round 1",
+              timing: "14:00 – 15:30",
+              description:
+                "Round 1 startup pitches presented before investors and ecosystem leaders.",
             },
             {
               venue: "Progress Hall",
-              trackTitle: "Panels: Tourism Growth & Hydrogen Energy",
-              timing: "14:00 – 16:30",
-              description: "Roundtables on sustainable regional tourism development followed by an in-depth panel on hydrogen as the fuel of the future.",
+              trackTitle: "Roundtable: Hydrogen – The Fuel of the Future",
+              timing: "14:00 – 15:30",
+              description:
+                "Expert roundtable on hydrogen energy innovation and future clean energy pathways.",
             },
             {
-              venue: "Across Campus",
-              trackTitle: "Experiences: Enterprise Tours & Open Mic",
+              venue: "Across Campus & Mezzanine",
+              trackTitle: "Immersion Tours, Brand Clinic & Afternoon Tea",
               timing: "14:00 – 17:30",
-              description: "Guided immersion walks to Auroville enterprises, brand positioning clinics for founders, and an open mic under the tree.",
+              description:
+                "Auroville enterprise immersion tours, Brand Clinic for Startups, complimentary Naturals foot reflexology, and tea.",
             },
           ],
         },
@@ -231,30 +283,32 @@ export const agendaScheduleData: AgendaDay[] = [
         id: "d1-s8",
         time: "17:30 – 19:30",
         title: "Rhythmic Energy in Concert",
-        subtitle: "Conclave musical celebration & sponsor address",
+        subtitle: "Sponsor address & National Anthem at 19:30",
         venue: "Sri Aurobindo Auditorium",
         category: "Culture",
         dotColor: "#7C3AED",
         accentBg: "#7C3AED",
         iconName: "Music",
         details: {
-          heading: "Evening Cultural Musical Celebration",
-          summary: "A vibrant live musical performance bringing together conclave delegates, concluding with sponsor remarks and the National Anthem.",
+          heading: "Rhythmic Energy in Concert",
+          summary:
+            "Live evening concert featuring sponsor address and National Anthem by the band.",
         },
       },
       {
         id: "d1-s9",
         time: "19:30 – 21:00",
         title: "Networking Dinner",
-        subtitle: "Light acoustic music under the tree",
-        venue: "Conclave Grounds",
+        subtitle: "Light music under the tree",
+        venue: "Networking Dinner Grounds",
         category: "Networking",
         dotColor: "#E11D48",
         accentBg: "#E11D48",
         iconName: "Utensils",
         details: {
-          heading: "Conclave Evening Dinner & Mixer",
-          summary: "Relaxed open-air dinner with ambient acoustic music under the trees, fostering deep syndicate conversations and partnerships.",
+          heading: "Evening Networking Dinner",
+          summary:
+            "Open-air networking dinner accompanied by light music under the tree.",
         },
       },
     ],
@@ -266,111 +320,123 @@ export const agendaScheduleData: AgendaDay[] = [
     tag: "EMERGE",
     weekday: "Sunday",
     date: "6 December 2026",
-    theme: "Governance, Ecosystem Catalysis & Puducherry",
+    theme: "National Ecosystems, Governance & Conscious Enterprise",
     allDayEvent: {
       time: "09:30 – 15:30",
-      title: "Startup Showcase & Single-Window Desks",
+      title: "Startup Showcase",
       venue: "Startup Stalls",
-      description: "Continuous exhibition with single-window institutional facilitation desks from GeM, DPIIT, and MSME ministries.",
+      description:
+        "Through-the-day Startup Showcase across the exhibition stalls.",
     },
     sessions: [
       {
         id: "d2-s1",
         time: "06:30 – 07:30",
         title: "Yoga and Meditation",
-        subtitle: "Dawn mindfulness and reflection across campus",
+        subtitle: "Morning mindfulness session",
         venue: "Across Campus",
         category: "Wellness",
         dotColor: "#F43F5E",
         accentBg: "#F43F5E",
         iconName: "Sunrise",
         details: {
-          heading: "Dawn Mindfulness & Movement",
-          summary: "Morning breathwork and meditation amidst nature to foster mental focus and energy for the conclave's final day.",
+          heading: "Yoga and Meditation",
+          summary:
+            "Dawn yoga and meditation session across the Auroville campus.",
         },
       },
       {
         id: "d2-s2",
         time: "08:30 – 09:30",
-        title: "Registration & Single-Window Desks",
-        subtitle: "Check-in and ministry facilitation desks open",
+        title: "Registration",
+        subtitle: "Day 2 delegate check-in",
         venue: "Registration Desk",
         category: "Check-in",
         dotColor: "#EA580C",
         accentBg: "#EA580C",
         iconName: "UserCheck",
         details: {
-          heading: "Morning Check-in & Ministry Consultation",
-          summary: "Attendee check-in opens alongside single-window desks offering direct guidance on GeM portal listing, DPIIT recognition, and MSME schemes.",
+          heading: "Day 2 Registration",
+          summary:
+            "Morning delegate check-in ahead of Day 2 plenary and parallel sessions.",
         },
       },
       {
         id: "d2-s3",
         time: "09:30 – 11:00",
-        title: "Government as Enabler for Mindful Business",
-        subtitle: "Industry keynote, Office of the PSA, and state government addresses",
+        title: "National Ecosystems for Research & Innovations",
+        subtitle:
+          "Opening remarks, Day 1 recap, industry, PSA, state government & ecosystem partner addresses",
         venue: "Sri Aurobindo Auditorium",
         category: "Plenary",
         dotColor: "#D97706",
         accentBg: "#D97706",
         iconName: "Landmark",
         details: {
-          heading: "Government & Industry Policy Plenary",
-          summary: "Keynote addresses and Day 1 recap focusing on policy support, scientific alliances, and government collaboration needed to accelerate conscious startups.",
+          heading: "National Ecosystems for Research & Innovations",
+          summary:
+            "Morning plenary with Day 1 recap and addresses from industry, Office of the PSA, state governments, and ecosystem impact partner.",
         },
       },
       {
         id: "d2-s4",
         time: "11:00 – 11:30",
-        title: "Networking Tea Break",
-        subtitle: "Mid-morning refreshments in the conclave gardens",
-        venue: "Conclave Grounds",
+        title: "Networking Tea",
+        subtitle: "Mid-morning refreshments",
+        venue: "Grounds",
         category: "Networking",
         dotColor: "#CA8A04",
         accentBg: "#CA8A04",
         iconName: "Coffee",
         details: {
-          heading: "Networking Tea & Stalls Interaction",
-          summary: "Informal tea break connecting delegates and industry leaders across the outdoor exhibition booths and demonstration desks.",
+          heading: "Networking Tea Break",
+          summary:
+            "Informal tea and networking across the grounds and startup stalls.",
         },
       },
       {
         id: "d2-s5",
         time: "11:30 – 13:30",
-        title: "Ananda Vikatan Awards & Parallel Sessions",
-        subtitle: "Conclave awards ceremony, investor pitchfest & CSR roundtables",
+        title: "FWC Natural Awards & Parallel Sessions",
+        subtitle:
+          "FWC Natural Awards, Conscious Incubators Panel, Investor PitchFest & CSR Roundtable",
         venue: "Auditorium & Parallel Halls",
         category: "Awards",
         dotColor: "#16A34A",
         accentBg: "#16A34A",
         iconName: "Trophy",
         details: {
-          heading: "Conclave Awards & Morning Innovation Tracks",
-          summary: "Celebration of impactful entrepreneurship alongside parallel tracks for investor pitching, CSR alliances, and regional policy.",
+          heading: "FWC Natural Awards & Morning Parallel Tracks",
+          summary:
+            "Awards ceremony in the auditorium alongside panel, pitchfest, and CSR roundtable tracks.",
           tracks: [
             {
               venue: "Auditorium",
-              trackTitle: "Ananda Vikatan Awards Ceremony",
+              trackTitle: "FWC Natural Awards",
               timing: "11:30 – 13:30",
-              description: "Prestigious recognition celebrating outstanding conscious innovators, visionary founders, and impactful grassroots enterprises.",
+              description:
+                "Awards ceremony recognizing outstanding entrepreneurs and impact initiatives.",
+            },
+            {
+              venue: "SAWCHU Hall",
+              trackTitle: "Panel: Incubators as Factories of Conscious Business",
+              timing: "11:30 – 12:45",
+              description:
+                "Panel examining how incubators nurture and scale conscious businesses.",
             },
             {
               venue: "Bhumika Hall",
               trackTitle: "PitchFest: Startups Pitch to Investors",
               timing: "11:30 – 13:00",
-              description: "Curated startups present investment propositions directly to leading angel syndicates, venture networks, and seed funds.",
+              description:
+                "Startup teams pitch directly to angel networks and venture investors.",
             },
             {
               venue: "Progress Hall",
-              trackTitle: "Roundtable: CSR Heads & Office of the PSA",
+              trackTitle: "Roundtable: CSR for Social Transformation through Research & Innovation",
               timing: "11:30 – 13:00",
-              description: "Keynote and strategic dialogue between corporate CSR leadership, incubators, and impact startups to scale grassroots initiatives.",
-            },
-            {
-              venue: "SAWCHU Hall",
-              trackTitle: "Panel: Puducherry Innovation Landscape",
-              timing: "11:30 – 13:00",
-              description: "Retrospective and future roadmap panel evaluating regional innovation ecosystems alongside state startup mission leaders.",
+              description:
+                "Roundtable exploring CSR collaboration in research-led social transformation.",
             },
           ],
         },
@@ -378,96 +444,113 @@ export const agendaScheduleData: AgendaDay[] = [
       {
         id: "d2-s6",
         time: "13:00 – 14:00",
-        title: "Conclave Lunch",
-        subtitle: "Midday community lunch & delegate networking",
-        venue: "Conclave Grounds",
+        title: "Lunch",
+        subtitle: "Midday networking lunch",
+        venue: "Grounds",
         category: "Networking",
         dotColor: "#0D9488",
         accentBg: "#0D9488",
         iconName: "Utensils",
         details: {
-          heading: "Conclave Midday Lunch",
-          summary: "Curated garden lunch break offering delegates and founders an opportunity to reflect on morning sessions and discuss potential partnerships.",
+          heading: "Conclave Lunch",
+          summary:
+            "Midday lunch and networking across the conclave grounds.",
         },
       },
       {
         id: "d2-s7",
-        time: "14:00 – 15:15",
-        title: "Parallel Sessions: Impact Talks & Global Roundtables",
-        subtitle: "Conscious incubators, deal-room follow-ups & consulate roundtable",
+        time: "14:00 – 15:30",
+        title: "Parallel Sessions: Wisdom, Sustainability, Investors & Consulates",
+        subtitle:
+          "Bharatiya Wisdom, Sustainable Practices, Investor Follow-ups, Consulate Spotlight & Women in STREAM",
         venue: "Multiple Venues",
         category: "Parallel Tracks",
         dotColor: "#0891B2",
         accentBg: "#0891B2",
         iconName: "Sprout",
         details: {
-          heading: "Afternoon Deal Rooms & Diplomatic Dialogue",
-          summary: "Targeted sessions on fostering conscious incubation hubs, private investor deal rooms, and international diplomatic collaboration.",
+          heading: "Afternoon Parallel Sessions",
+          summary:
+            "Panel and impact talks on Bharatiya wisdom and sustainability, investor follow-ups, consulate spotlight, and Women in STREAM roundtable.",
           tracks: [
             {
               venue: "SAWCHU Hall",
-              trackTitle: "Incubators as Factories of Conscious Business",
-              timing: "14:00 – 15:15",
-              description: "Impact talk on human capital investment followed by a panel on designing incubation hubs for conscious enterprises.",
+              trackTitle: "Panel: Bharatiya Wisdom for Startups & Impact Talk: Sustainable Practices",
+              timing: "14:00 – 15:30",
+              description:
+                "Panel on Bharatiya Wisdom for Startups (14:00–15:00) followed by Sustainable Practices impact talk (15:00–15:30).",
             },
             {
               venue: "Bhumika Hall",
-              trackTitle: "Investor-Startup Deal Room Follow-ups",
+              trackTitle: "Investors: Investor–Startup Follow-ups",
               timing: "14:45 – 15:15",
-              description: "Dedicated one-on-one deal room interactions between interested investors and founders following the morning pitch session.",
+              description:
+                "Focused follow-up meetings between investors and startup founders.",
+            },
+            {
+              venue: "Sri Aurobindo Auditorium",
+              trackTitle: "Consulate Spotlight: Singapore, Malaysia & Nepal",
+              timing: "14:00 – 15:30",
+              description:
+                "International consulate spotlight featuring delegations from Singapore, Malaysia, and Nepal.",
             },
             {
               venue: "Progress Hall",
-              trackTitle: "Consulate Roundtable: Global Innovation",
-              timing: "14:45 – 15:15",
-              description: "International diplomatic roundtable exploring cross-border green technology, global market access, and trade alliances.",
+              trackTitle: "Roundtable: Women in STREAM: Enabling Gender-equal Opportunities",
+              timing: "14:00 – 15:30",
+              description:
+                "Roundtable focused on enabling gender-equal opportunities across STREAM ecosystems.",
             },
           ],
         },
       },
       {
         id: "d2-s8",
-        time: "15:15 – 15:45",
-        title: "EMERGE for Good Winners Showcase",
-        subtitle: "Innovation Challenge finalists present their working MVPs",
-        venue: "Sri Aurobindo Auditorium",
-        category: "Showcase",
+        time: "15:30 – 15:50",
+        title: "Products Launch",
+        subtitle: "New product showcases at SAWCHU",
+        venue: "SAWCHU Hall",
+        category: "Launch",
         dotColor: "#2563EB",
         accentBg: "#2563EB",
         iconName: "Medal",
         details: {
-          heading: "Student Innovation MVPs Live on Stage",
-          summary: "Winning student and researcher teams from the EMERGE for Good Innovation Challenge take the main stage to demonstrate their working MVPs.",
+          heading: "Products Launch",
+          summary:
+            "Dedicated product launch showcase session at SAWCHU Hall.",
         },
       },
       {
         id: "d2-s9",
-        time: "15:45 – 17:30",
-        title: "Valedictory Ceremony & MoU Signings",
-        subtitle: "Strategic signings, sustainability audit report & closing remarks",
+        time: "15:50 – 17:30",
+        title: "Closing Keynote, EMERGE for Good Winners & Valedictory",
+        subtitle:
+          "Keynote talk, EMERGE for Good winners, sustainability audit report, LoI & MoU signing",
         venue: "Sri Aurobindo Auditorium",
         category: "Valedictory",
         dotColor: "#7C3AED",
         accentBg: "#7C3AED",
         iconName: "Flag",
         details: {
-          heading: "Grand Conclave Valedictory",
-          summary: "Signing of institutional MoUs and Letters of Intent, presentation of the event sustainability audit report, closing remarks, and National Anthem.",
+          heading: "Closing Keynote & Valedictory Ceremony",
+          summary:
+            "Closing talk (15:50–16:10) followed by EMERGE for Good winners, sustainability audit report, LoI/MoU signing, vote of thanks, and National Anthem.",
         },
       },
       {
         id: "d2-s10",
         time: "17:30",
-        title: "High Tea & Conclave Send-off",
-        subtitle: "Farewell refreshments & closing conversations",
-        venue: "Conclave Grounds",
+        title: "High Tea and Send-off",
+        subtitle: "Closing refreshments",
+        venue: "Grounds",
         category: "Networking",
         dotColor: "#C026D3",
         accentBg: "#C026D3",
         iconName: "Coffee",
         details: {
-          heading: "Farewell Gathering & Send-off",
-          summary: "Closing high tea gathering celebrating new partnerships, commitments, and the journey forward beyond the conclave.",
+          heading: "High Tea and Send-off",
+          summary:
+            "Farewell high tea and send-off across the conclave grounds.",
         },
       },
     ],

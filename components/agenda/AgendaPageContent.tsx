@@ -265,6 +265,14 @@ export default function AgendaPageContent() {
               <MapPin className="w-4 h-4 text-[#F5CB62]" />
               <span>Bharat Nivas, Auroville</span>
             </div>
+            <a
+              href="/EMERGE AURO 2026 · Event Schedule.pdf"
+              download="EMERGE AURO 2026 · Event Schedule.pdf"
+              className="inline-flex items-center gap-2 bg-[#C89B3C] hover:bg-[#d8a845] px-5 py-2 rounded-full text-xs sm:text-sm font-bold text-[#062B1F] shadow-sm transition-colors duration-200"
+            >
+              <Download className="w-4 h-4 text-[#062B1F]" />
+              <span>Download Schedule PDF</span>
+            </a>
           </div>
         </div>
       </section>
@@ -634,12 +642,12 @@ export default function AgendaPageContent() {
 
             <div className="flex flex-wrap items-center gap-3">
               <a
-                href="/EMERGE AURO BROCHURE.pdf"
-                download
+                href="/EMERGE AURO 2026 · Event Schedule.pdf"
+                download="EMERGE AURO 2026 · Event Schedule.pdf"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-white/10 hover:bg-white/15 text-white border border-white/20 text-xs sm:text-sm font-semibold transition-colors duration-200"
               >
                 <Download className="w-4 h-4 text-[#F5CB62]" />
-                <span>Download Brochure</span>
+                <span>Download Event Schedule</span>
               </a>
               <Link
                 href="/#participate"
