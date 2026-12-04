@@ -101,6 +101,7 @@ export const dayWiseSessions: PanelSession[] = [
         role: "MODERATOR",
         designation:
           "Community Entrepreneur | Conscious Living Mentor | Founder, Upasana",
+        img: "/images/speakers/5th dec speakers/Uma Haimavati.png",
         initials: "UH",
       },
       {
@@ -123,6 +124,7 @@ export const dayWiseSessions: PanelSession[] = [
         role: "PANELLIST",
         designation:
           "Artist, Filmmaker & Strategic Communicator | Auroville",
+        img: "/images/speakers/5th dec speakers/Lakshay Dharan.png",
         initials: "LD",
       },
     ],

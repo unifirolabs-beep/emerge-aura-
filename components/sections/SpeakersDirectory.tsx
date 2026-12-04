@@ -146,7 +146,7 @@ export default function SpeakersDirectory() {
                     alt={spk.name}
                     fill
                     sizes="64px"
-                    className="object-contain object-bottom group-hover:scale-105 transition-transform duration-300"
+                    className="object-cover object-top group-hover:scale-105 transition-transform duration-300"
                   />
                 ) : (
                   <span className="font-editorial text-lg font-bold text-[#073B2A]">
