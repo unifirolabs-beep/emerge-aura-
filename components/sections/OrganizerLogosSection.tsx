@@ -104,16 +104,16 @@ export default function OrganizerLogosSection() {
           </p>
         </motion.div>
 
-        {/* ── TIER 1: TOP SPONSORS (5-Column Reference Hierarchy) ── */}
+        {/* ── TIER 1: TOP SPONSORS (6-Column Reference Hierarchy) ── */}
         <div className="mb-14 sm:mb-18">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 sm:gap-6 items-end">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5 items-end">
             {topSponsors.map((logo, index) => (
               <PartnerTile
                 key={logo.id}
                 logo={logo}
                 index={index}
                 showTierAbove
-                heightClass="h-[125px] sm:h-[145px]"
+                heightClass="h-[125px] sm:h-[140px]"
               />
             ))}
           </div>

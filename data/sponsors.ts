@@ -25,6 +25,14 @@ export const topSponsors: SponsorLogoItem[] = [
     group: "top",
   },
   {
+    id: "nlc-india",
+    name: "NLC India",
+    src: "/sponsers/nlc india.png",
+    alt: "Neyveli Lignite Corporation (NLC India) - Ecosystem Enabling Partner",
+    tier: "Ecosystem Enabling Partner",
+    group: "top",
+  },
+  {
     id: "skill-angels",
     name: "Skill Angels",
     src: "/sponsers/skill angels.png",

@@ -205,9 +205,9 @@ export default function SponsorsSection() {
         </div>
       </div>
 
-      {/* ── TIER 1: TOP SPONSORS (5-Column Reference Hierarchy) ── */}
+      {/* ── TIER 1: TOP SPONSORS (6-Column Reference Hierarchy) ── */}
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 mb-12 sm:mb-16">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 items-end">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5 items-end">
           {topSponsors.map((partner) => (
             <TopSponsorCard key={partner.id} partner={partner} />
           ))}
